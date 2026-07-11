@@ -11,6 +11,7 @@ Persistent
 ;   Left Ctrl, Left Ctrl, E, B   Open eBay in the default browser
 ;   Left Ctrl, Left Ctrl, Y, T   Open YouTube in a new Chrome window
 ;   Left Ctrl, Left Ctrl, M      Open Gmail in the default browser
+;   Left Ctrl, Left Ctrl, G, H   Open GitHub in the default browser
 ;   Left Ctrl, Left Ctrl, F, B   Open OneCommander
 ;   Left Ctrl, Left Ctrl, M, C   Open MultiCharts .NET
 ;   Left Ctrl, Left Ctrl, N, F   Open Netflix in the default browser
@@ -118,6 +119,7 @@ ShowLauncherPopup()
     ebayText := popup.AddText("xm y+10 w300 +0x200", "EB    Open eBay")
     youtubeText := popup.AddText("xm y+6 w300 +0x200", "YT    Open YouTube in a new Chrome window")
     gmailText := popup.AddText("xm y+6 w300 +0x200", "M     Open Gmail")
+    githubText := popup.AddText("xm y+6 w300 +0x200", "GH    Open GitHub")
     oneCommanderText := popup.AddText("xm y+6 w300 +0x200", "FB    Open OneCommander")
     multiChartsText := popup.AddText("xm y+6 w300 +0x200", "MC    Open MultiCharts .NET")
     netflixText := popup.AddText("xm y+6 w300 +0x200", "NF    Open Netflix")
@@ -127,6 +129,7 @@ ShowLauncherPopup()
     ebayText.OnEvent("Click", SelectLaunchCode.Bind("eb"))
     youtubeText.OnEvent("Click", SelectLaunchCode.Bind("yt"))
     gmailText.OnEvent("Click", SelectLaunchCode.Bind("m"))
+    githubText.OnEvent("Click", SelectLaunchCode.Bind("gh"))
     oneCommanderText.OnEvent("Click", SelectLaunchCode.Bind("fb"))
     multiChartsText.OnEvent("Click", SelectLaunchCode.Bind("mc"))
     netflixText.OnEvent("Click", SelectLaunchCode.Bind("nf"))
@@ -134,6 +137,7 @@ ShowLauncherPopup()
     launchRows["eb"] := ebayText
     launchRows["yt"] := youtubeText
     launchRows["m"] := gmailText
+    launchRows["gh"] := githubText
     launchRows["fb"] := oneCommanderText
     launchRows["mc"] := multiChartsText
     launchRows["nf"] := netflixText
@@ -228,6 +232,8 @@ GetLaunchLabel(code)
         return "YouTube"
     if (code = "m")
         return "Gmail"
+    if (code = "gh")
+        return "GitHub"
     if (code = "fb")
         return "OneCommander"
     if (code = "mc")
@@ -247,6 +253,8 @@ RunLauncherCode(code)
         Run '"C:\Program Files\Google\Chrome\Application\chrome.exe" --new-window https://www.youtube.com'
     else if (code = "m")
         Run "https://mail.google.com"
+    else if (code = "gh")
+        Run "https://github.com"
     else if (code = "fb")
         Run "shell:AppsFolder\44576milosp.OneCommander_p0rg76fmnrgsm!App"
     else if (code = "mc")
